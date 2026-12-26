@@ -15,7 +15,7 @@ dependencies {
 }
 
 tasks.runServer {
-    minecraftVersion("1.21.11")
+    minecraftVersion("26.4.1")
 }
 
 tasks.shadowJar {
@@ -38,5 +38,6 @@ bukkitPluginYaml {
     description.set(rootProject.description)
     website.set("https://github.com/Reasonlesss/fibre")
     main.set("codes.reason.fibre.FibrePlugin")
+    apiVersion.set("1.13")
     authors.add("Reasonless")
 }
