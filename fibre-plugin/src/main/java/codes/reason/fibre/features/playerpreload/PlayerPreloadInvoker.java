@@ -1,5 +1,6 @@
 package codes.reason.fibre.features.playerpreload;
 
+import codes.reason.fibre.api.Fibre;
 import codes.reason.fibre.api.PrimaryThreadUtil;
 import codes.reason.fibre.api.event.GamePlayerRemoveEvent;
 import codes.reason.fibre.api.game.Game;
@@ -77,6 +78,10 @@ public final class PlayerPreloadInvoker implements PlayerPreloader, Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onPlayerRemove(GamePlayerRemoveEvent event) {
+        // A handler earlier in this event may have completed the game, which already closed its player scopes.
+        if (Fibre.get().getGameManager().findGame(event.getGame()).isEmpty()) {
+            return;
+        }
         event.getGame()
                 .getRootScope()
                 .get(PlayerPreloadDataKeys.SCOPES)
